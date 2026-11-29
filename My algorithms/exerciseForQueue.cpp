@@ -26,13 +26,4 @@ int main()
     // Remove data one by one
     cout << "\n::Deletion process::" << endl;
 
-    while (!myStack.empty())
-    {
-        cout << "Top value: " << myStack.top() << endl;
-        myStack.pop();
-    }
-
-    cout << "Stack is empty" << endl;
-
-    return 0;
-}
+ 
