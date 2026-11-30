@@ -463,48 +463,4 @@ public:
         for(Participant* t = head; t; t = t->next) ids.push_back(t->id);
         mergeSort(ids, 0, ids.size() - 1);
 
-        int target; 
-        cout << "\n[Binary Search] Enter Participant ID to check: P"; 
-        cin >> target;
-        
-        int low = 0, high = ids.size() - 1;
-        while(low <= high) {
-            int mid = low + (high - low) / 2;
-            if(ids[mid] == target) { 
-                cout << "[✔] Result: Participant [P" << target << "] exists in the system registry.\n"; 
-                return; 
-            }
-            if(ids[mid] < target) low = mid + 1; else high = mid - 1;
-        }
-        cout << "[✖] Result: Participant [P" << target << "] Not Found.\n";
-    }
-};
-
-int getValidInt() {
-    int input;
-    while (!(cin >> input)) {
-        cin.clear(); 
-        cin.ignore(10000, '\n');
-        cout << "[✖] Invalid input! Please enter a valid number: ";
-    }
-    return input;
-}
-
-int main() {
-    SetConsoleOutputCP(CP_UTF8);
-    SetConsoleCP(CP_UTF8);
-
-    EventSystem sys;
-    int choice;
-
-    // Default entry
-    sys.registerParticipant(101, "Alice Smith", "AI Seminar");
-
-    do {
-        cout << "\n";
-        cout << "╔═══════════════════════════════════════════════════╗\n";
-        cout << "║         CAMPUS EVENT REGISTRATION SYSTEM          ║\n";
-        cout << "╠═══════════════════════════════════════════════════╣\n";
-        cout << "║ 1. Register Participant                           ║\n";
-        cout << "║ 2. Remove Participant & Update Capacity           ║\n";
- 
+         
