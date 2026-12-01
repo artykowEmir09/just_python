@@ -71,14 +71,19 @@ void displayDrone(const vector<drone>& record) {
 }
 
 int main() {
-    vector<drone> Record {{301,"DJI Matrice 300", 55.0},{302,"Autel EVO II", 40.0}, {303,"DJI Mavic 3E", 45.0}};
+    vector<drone> Record {{301,"DJI Matrice 300", 55.0},
+                          {302,"Autel EVO II", 40.0}, 
+                          {303,"DJI Mavic 3E", 45.0}};
     int choice;
     do {
         choice = menu();
         switch (choice) {
-            case 1: newDrone(Record); break;
-            case 2: displayDrone(Record); break;
-            case 0: cout << "Goodbye.\n"; break;
+            case 1: newDrone(Record); 
+            break;
+            case 2: displayDrone(Record);
+             break;
+            case 0: cout << "Goodbye.\n";
+             break;
             default: cout << "Invalid choice.\n";
         }
     } while (choice != 0);
