@@ -10,9 +10,7 @@ import torch.optim as optim
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-# 1. Prepare the XOR Dataset
-
+ 
 X_xor = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
 y_xor = np.array([0, 1, 1, 0])
 
@@ -25,10 +23,7 @@ y_xor_t = torch.tensor(
     [[0.0], [1.0], [1.0], [0.0]],
     dtype=torch.float32
 )
-
-
-# 2. Define a 2-Layer Neural Network
-
+ 
 class XORNet(nn.Module):
 
     def __init__(self):
@@ -43,10 +38,7 @@ class XORNet(nn.Module):
 
     def forward(self, x):
         return self.net(x)
-
-
-# Initialize model, loss function, and optimizer
-
+ 
 torch.manual_seed(42)
 
 xor_model = XORNet()
@@ -58,9 +50,7 @@ optimizer = optim.Adam(
     lr=0.05
 )
 
-
-# 3. Training Loop
-
+ 
 for epoch in range(1000):
 
     optimizer.zero_grad()
@@ -72,10 +62,7 @@ for epoch in range(1000):
     loss.backward()
 
     optimizer.step()
-
-
-# 4. Evaluate Predictions
-
+ 
 xor_model.eval()
 
 with torch.no_grad():
@@ -96,10 +83,7 @@ with torch.no_grad():
             f"Predicted Prob: {prob.item():.4f} "
             f"-> Class {int(pred.item())}"
         )
-
-
-# 5. Visualize the Non-Linear Decision Boundary
-
+ 
 xx, yy = np.meshgrid(
     np.linspace(-0.5, 1.5, 200),
     np.linspace(-0.5, 1.5, 200)
@@ -116,8 +100,7 @@ with torch.no_grad():
 
 
 plt.figure(figsize=(6, 5))
-
-# Plot shaded decision regions
+ 
 
 plt.contourf(
     xx, yy, Z,
@@ -135,7 +118,7 @@ plt.contour(
 )
 
 
-# Plot original XOR points
+ 
 
 plt.scatter(
     X_xor[y_xor == 0, 0],
